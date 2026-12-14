@@ -1,9 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import ExpeditionApp from './expedition/ExpeditionApp.jsx'
+import './fonts.css'
+import './styles.css'
+import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ExpeditionApp />
+    <App />
   </StrictMode>,
 )
