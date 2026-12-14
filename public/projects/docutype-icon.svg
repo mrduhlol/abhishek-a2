@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 80 80">
+  <title>DocuType</title>
+  <rect width="80" height="80" rx="19" fill="#131313"/>
+  <path fill="#F7F5F0" d="M23 20h16c13 0 22 8 22 20s-9 20-22 20H23V46l9-6v12h7c8 0 13-5 13-12s-5-12-13-12h-7v5l-9 6z"/>
+</svg>

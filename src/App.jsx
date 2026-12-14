@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { PROJECTS } from './data/projects.js'
 
 const CONTACT = {
@@ -7,385 +7,232 @@ const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/duhlol',
 }
 
-const PROJECT_MEDIA = {
-  orbit: {
-    icon: 'win98-project-icons/orbit.png',
-    preview: null,
-    category: 'Linux / Desktop',
-    featured: true,
-    accentGlow: '#6395b8',
-  },
-  voxlink: {
-    icon: 'expedition/logos/voxlink.png',
-    preview: null,
-    category: 'Android + Linux',
-    featured: true,
-    accentGlow: '#6db56e',
-  },
-  'black-jack': {
-    icon: 'expedition/logos/black-jack.svg',
-    preview: 'win98-projects/black-jack.png',
-    category: 'Multiplayer Web',
-    featured: true,
-    accentGlow: '#e06b4f',
-  },
-  inkora: {
-    icon: 'expedition/logos/inkora.svg',
-    preview: null,
-    category: 'Android App',
-    featured: true,
-    accentGlow: '#d99152',
-  },
-  'github-widgets': {
-    icon: 'expedition/logos/github-widgets.svg',
-    preview: 'win98-projects/github-widgets.webp',
-    category: 'Android Widget',
-    featured: false,
-    accentGlow: '#82c459',
-  },
-  docutype: {
-    icon: 'expedition/logos/docutype.svg',
-    preview: 'win98-projects/docutype.png',
-    category: 'Browser Extension',
-    featured: false,
-    accentGlow: '#4eb3bf',
-  },
-  stikr: {
-    icon: 'expedition/logos/stikr.png',
-    preview: 'win98-projects/stikr.webp',
-    category: 'Android / ML Kit',
-    featured: false,
-    accentGlow: '#b18cd9',
-  },
-}
-
-const FILTERS = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'android', label: 'Android' },
-  { id: 'desktop', label: 'Desktop & Linux' },
-  { id: 'web', label: 'Web' },
-]
-
-function matchesFilter(project, filterId) {
-  if (filterId === 'all') return true
-  const tech = project.tech.join(' ').toLowerCase()
-  if (filterId === 'android') return tech.includes('kotlin') || tech.includes('android')
-  if (filterId === 'desktop') return tech.includes('gtk') || tech.includes('rust') || tech.includes('tauri')
-  if (filterId === 'web') {
-    return tech.includes('javascript') || tech.includes('typescript') || tech.includes('web')
-  }
-  return true
-}
-
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState('all')
-  const [selectedProject, setSelectedProject] = useState(null)
+  const [activeId, setActiveId] = useState(PROJECTS[0].id)
+  const [screenIndex, setScreenIndex] = useState(0)
   const [copied, setCopied] = useState(false)
 
   const baseUrl = import.meta.env.BASE_URL
-  const visibleProjects = PROJECTS.filter((p) => matchesFilter(p, activeFilter))
+  const activeProject = PROJECTS.find((p) => p.id === activeId) || PROJECTS[0]
+  const screenshots = activeProject.screenshots || []
+  const currentScreenshot = screenshots[screenIndex] || screenshots[0]
 
-  useEffect(() => {
-    if (!selectedProject) return
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null)
+  function selectProject(id) {
+    if (id !== activeId) {
+      setActiveId(id)
+      setScreenIndex(0)
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedProject])
+  }
 
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(CONTACT.email)
       setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setTimeout(() => setCopied(false), 1800)
     } catch {
       window.location.href = `mailto:${CONTACT.email}`
     }
   }
 
   return (
-    <div className="shell">
-      <div className="bg-grid" aria-hidden="true" />
-      <div className="bg-glow" aria-hidden="true" />
-
+    <div className="frame">
       <header className="topbar">
-        <div className="container topbar-inner">
-          <a className="brand" href="#top">
-            <span className="brand-dot" aria-hidden="true" />
-            Abhishek A.
-          </a>
-          <nav className="nav" aria-label="Primary">
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-            <a className="nav-cta" href={CONTACT.github} target="_blank" rel="noreferrer">
-              GitHub ↗
-            </a>
-          </nav>
+        <div className="topbar-cell topbar-brand">
+          <span className="status-sq" aria-hidden="true" />
+          <span>ABHISHEK A. // DEV</span>
         </div>
+        <div className="topbar-cell topbar-meta">
+          <span>INDEX: 0{PROJECTS.length} REPOS</span>
+        </div>
+        <nav className="topbar-cell topbar-nav" aria-label="Primary">
+          <a href="#work">WORK</a>
+          <a href="#contact">CONTACT</a>
+          <a href={CONTACT.github} target="_blank" rel="noreferrer">
+            GH ↗
+          </a>
+        </nav>
       </header>
 
-      <main id="top">
-        <section className="hero container">
-          <div className="hero-badge">
-            <span className="pulse-dot" aria-hidden="true" />
-            <span>Open-source builder · Android, Linux &amp; Web</span>
+      <main>
+        <section className="masthead" aria-labelledby="masthead-title">
+          <div className="masthead-top">
+            <p className="mono-label">INDEPENDENT SOFTWARE DEVELOPER — ANDROID &amp; WEB</p>
+            <h1 id="masthead-title" className="masthead-title">
+              ABHISHEK A.
+            </h1>
           </div>
 
-          <h1 className="hero-title">
-            Software built to feel <span className="hero-accent">sharp, local &amp; fast.</span>
-          </h1>
-
-          <p className="hero-sub">
-            I’m Abhishek A. — I build native Android apps, Linux desktop utilities, browser
-            extensions, and real-time web tools. Here are my major repositories.
-          </p>
-
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="#projects">
-              Explore {PROJECTS.length} Projects ↓
-            </a>
-            <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
-              {copied ? 'Email Copied ✓' : CONTACT.email}
-            </button>
-            <a className="btn btn-ghost" href={CONTACT.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn ↗
-            </a>
+          <div className="masthead-bar">
+            <div className="masthead-statement">
+              LOCAL-FIRST ANDROID APPS, BROWSER EXTENSIONS &amp; UTILITY SOFTWARE.
+            </div>
+            <div className="masthead-actions">
+              <button type="button" className="brutal-btn brutal-btn-accent" onClick={handleCopyEmail}>
+                {copied ? 'COPIED TO CLIPBOARD ✓' : CONTACT.email}
+              </button>
+              <a className="brutal-btn" href={CONTACT.github} target="_blank" rel="noreferrer">
+                GITHUB ↗
+              </a>
+              <a className="brutal-btn" href={CONTACT.linkedin} target="_blank" rel="noreferrer">
+                LINKEDIN ↗
+              </a>
+            </div>
           </div>
         </section>
 
-        <section id="projects" className="projects-section container" aria-labelledby="projects-title">
-          <div className="section-header">
-            <div>
-              <p className="section-kicker">Selected Repositories</p>
-              <h2 id="projects-title" className="section-title">
-                Major Projects
-              </h2>
-            </div>
-
-            <div className="filter-group" role="group" aria-label="Filter projects">
-              {FILTERS.map((filter) => {
-                const count = PROJECTS.filter((p) => matchesFilter(p, filter.id)).length
-                const isActive = activeFilter === filter.id
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    className={isActive ? 'filter-pill is-active' : 'filter-pill'}
-                    aria-pressed={isActive}
-                    onClick={() => setActiveFilter(filter.id)}
-                  >
-                    <span>{filter.label}</span>
-                    <span className="filter-count">{count}</span>
-                  </button>
-                )
-              })}
-            </div>
+        <section id="work" className="work-section" aria-labelledby="work-heading">
+          <div className="work-bar">
+            <h2 id="work-heading" className="work-heading">
+              SELECTED REPOSITORIES [0{PROJECTS.length}]
+            </h2>
           </div>
 
-          <div className="bento-grid">
-            {visibleProjects.map((project, idx) => {
-              const media = PROJECT_MEDIA[project.id] || {}
-              const isWide = activeFilter === 'all' && (idx === 0 || idx === 3 || idx === 6)
-              return (
-                <article
-                  key={project.id}
-                  className={isWide ? 'project-card is-wide' : 'project-card'}
-                  style={{ '--card-accent': media.accentGlow || project.accent }}
+          <div className="work-split">
+            <ol className="repo-list">
+              {PROJECTS.map((project, idx) => {
+                const isSelected = project.id === activeProject.id
+                return (
+                  <li
+                    key={project.id}
+                    className={isSelected ? 'repo-row is-selected' : 'repo-row'}
+                    onMouseEnter={() => selectProject(project.id)}
+                  >
+                    <button
+                      type="button"
+                      className="repo-trigger"
+                      aria-current={isSelected ? 'true' : undefined}
+                      onClick={() => selectProject(project.id)}
+                      onFocus={() => selectProject(project.id)}
+                    >
+                      <span className="repo-num">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="repo-id">
+                        <img
+                          className="repo-icon"
+                          src={`${baseUrl}${project.icon}`}
+                          alt=""
+                          width="36"
+                          height="36"
+                        />
+                        <span className="repo-name">{project.name}</span>
+                      </span>
+                      <span className="repo-cat">{project.category}</span>
+                      <span className="repo-arrow" aria-hidden="true">
+                        {isSelected ? '■' : '→'}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+
+            <aside className="stage" aria-live="polite" aria-label="Selected project details">
+              <div className="stage-head">
+                <span className="mono-label">{activeProject.category}</span>
+                {screenshots.length > 1 ? (
+                  <div className="screen-switcher" role="group" aria-label="Switch screenshot">
+                    {screenshots.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className={i === screenIndex ? 'screen-tab is-active' : 'screen-tab'}
+                        onClick={() => setScreenIndex(i)}
+                      >
+                        0{i + 1}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <span className="mono-label">SCREEN // 01</span>
+                )}
+              </div>
+
+              <div className="stage-visual">
+                {currentScreenshot && (
+                  <img
+                    className="stage-screenshot"
+                    src={`${baseUrl}${currentScreenshot}`}
+                    alt={`${activeProject.name} screenshot`}
+                  />
+                )}
+              </div>
+
+              <div className="stage-body">
+                <div className="stage-title-row">
+                  <img
+                    className="stage-app-icon"
+                    src={`${baseUrl}${activeProject.icon}`}
+                    alt=""
+                    width="44"
+                    height="44"
+                  />
+                  <div>
+                    <h3 className="stage-title">{activeProject.name}</h3>
+                    <p className="stage-tagline">{activeProject.tagline}</p>
+                  </div>
+                </div>
+
+                <p className="stage-desc">{activeProject.description}</p>
+
+                <ul className="stage-tech" aria-label="Technologies">
+                  {activeProject.tech.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="stage-actions">
+                <a
+                  className="stage-cta"
+                  href={activeProject.github}
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  <div className="card-glow" aria-hidden="true" />
-
-                  <div className="card-top">
-                    <div className="card-identity">
-                      {media.icon && (
-                        <div className="card-icon">
-                          <img src={`${baseUrl}${media.icon}`} alt="" width="28" height="28" />
-                        </div>
-                      )}
-                      <div>
-                        <span className="card-category">{media.category || 'Project'}</span>
-                        <h3 className="card-title">{project.name}</h3>
-                      </div>
-                    </div>
-
-                    <a
-                      className="card-ext"
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open ${project.name} on GitHub`}
-                    >
-                      GitHub ↗
-                    </a>
-                  </div>
-
-                  {media.preview && (
-                    <button
-                      type="button"
-                      className="card-preview-btn"
-                      onClick={() => setSelectedProject(project)}
-                      aria-label={`Inspect ${project.name} details`}
-                    >
-                      <img
-                        src={`${baseUrl}${media.preview}`}
-                        alt={`${project.name} preview`}
-                        loading="lazy"
-                      />
-                    </button>
-                  )}
-
-                  <p className="card-tagline">{project.tagline}</p>
-                  <p className="card-desc">{project.description}</p>
-
-                  <div className="card-footer">
-                    <ul className="tech-pills" aria-label="Tech stack">
-                      {project.tech.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-
-                    <button
-                      type="button"
-                      className="card-inspect"
-                      onClick={() => setSelectedProject(project)}
-                    >
-                      Details →
-                    </button>
-                  </div>
-                </article>
-              )
-            })}
+                  VIEW SOURCE ON GITHUB ↗
+                </a>
+                {activeProject.live && (
+                  <a
+                    className="stage-cta stage-cta-secondary"
+                    href={activeProject.live}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    OPEN LIVE ↗
+                  </a>
+                )}
+              </div>
+            </aside>
           </div>
         </section>
       </main>
 
-      <footer id="contact" className="contact-section container" aria-labelledby="contact-title">
-        <div className="contact-box">
-          <div className="contact-copy">
-            <p className="section-kicker">Contact</p>
-            <h2 id="contact-title" className="contact-title">
-              Let’s build something.
-            </h2>
-            <p className="contact-sub">
-              Reach out for collaborations, engineering roles, or questions about any repository.
-            </p>
-          </div>
-
-          <div className="contact-links">
-            <button type="button" className="contact-card" onClick={handleCopyEmail}>
-              <span className="contact-label">Email {copied ? '· Copied!' : '· Click to copy'}</span>
-              <span className="contact-value">{CONTACT.email}</span>
-            </button>
-
-            <a className="contact-card" href={CONTACT.github} target="_blank" rel="noreferrer">
-              <span className="contact-label">GitHub</span>
-              <span className="contact-value">github.com/mrduhlol ↗</span>
-            </a>
-
-            <a className="contact-card" href={CONTACT.linkedin} target="_blank" rel="noreferrer">
-              <span className="contact-label">LinkedIn</span>
-              <span className="contact-value">linkedin.com/in/duhlol ↗</span>
-            </a>
-          </div>
+      <footer id="contact" className="footer">
+        <div className="footer-banner">
+          <span className="mono-label">DIRECT CONTACT</span>
+          <h2 className="footer-title">GET IN TOUCH</h2>
         </div>
 
-        <div className="footer-meta">
-          <span>© {new Date().getFullYear()} Abhishek A.</span>
-          <span>Built with React &amp; Vite</span>
+        <div className="footer-grid">
+          <button type="button" className="footer-cell" onClick={handleCopyEmail}>
+            <span className="mono-label">EMAIL // {copied ? 'COPIED ✓' : 'CLICK TO COPY'}</span>
+            <span className="footer-link">{CONTACT.email}</span>
+          </button>
+
+          <a className="footer-cell" href={CONTACT.github} target="_blank" rel="noreferrer">
+            <span className="mono-label">CODE // REPOSITORIES</span>
+            <span className="footer-link">GITHUB.COM/MRDUHLOL ↗</span>
+          </a>
+
+          <a className="footer-cell" href={CONTACT.linkedin} target="_blank" rel="noreferrer">
+            <span className="mono-label">NETWORK // PROFILE</span>
+            <span className="footer-link">LINKEDIN.COM/IN/DUHLOL ↗</span>
+          </a>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} ABHISHEK A.</span>
+          <span>SWISS GRID // DARK</span>
         </div>
       </footer>
-
-      {selectedProject && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="modal-panel"
-            style={{
-              '--card-accent':
-                (PROJECT_MEDIA[selectedProject.id] &&
-                  PROJECT_MEDIA[selectedProject.id].accentGlow) ||
-                selectedProject.accent,
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-head">
-              <div className="card-identity">
-                {PROJECT_MEDIA[selectedProject.id]?.icon && (
-                  <div className="card-icon">
-                    <img
-                      src={`${baseUrl}${PROJECT_MEDIA[selectedProject.id].icon}`}
-                      alt=""
-                      width="32"
-                      height="32"
-                    />
-                  </div>
-                )}
-                <div>
-                  <span className="card-category">
-                    {PROJECT_MEDIA[selectedProject.id]?.category || 'Project'}
-                  </span>
-                  <h3 id="modal-title" className="modal-title">
-                    {selectedProject.name}
-                  </h3>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                className="modal-close"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close details"
-              >
-                ✕
-              </button>
-            </div>
-
-            {PROJECT_MEDIA[selectedProject.id]?.preview && (
-              <div className="modal-preview">
-                <img
-                  src={`${baseUrl}${PROJECT_MEDIA[selectedProject.id].preview}`}
-                  alt={`${selectedProject.name} screenshot`}
-                />
-              </div>
-            )}
-
-            <p className="modal-tagline">{selectedProject.tagline}</p>
-            <p className="modal-desc">{selectedProject.description}</p>
-
-            <ul className="tech-pills" aria-label="Tech stack">
-              {selectedProject.tech.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-
-            <div className="modal-actions">
-              <a
-                className="btn btn-primary"
-                href={selectedProject.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                View Repository on GitHub ↗
-              </a>
-              {selectedProject.live && (
-                <a
-                  className="btn btn-secondary"
-                  href={selectedProject.live}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open Live ↗
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
