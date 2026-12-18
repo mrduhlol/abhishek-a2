@@ -1,29 +1,41 @@
 body {
   margin: 0;
-  background: #ffe1af;
-  color: #112f45;
-  font: clamp(18px, 1.55vw, 26px)/1.55 Georgia, serif;
+  background: #031516;
+  color: #fff7df;
+  font: 500 clamp(19px, 1.5vw, 27px)/1.38 'Cormorant Garamond', Georgia, serif;
 }
-main { min-height: 100svh; isolation: isolate; }
-.print {
+.forest, .forest img, canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+.forest { z-index: -1; }
+.forest img {
   object-fit: cover;
-  object-position: 48% bottom;
-  z-index: -2;
+  object-position: 54% 45%;
+  mask-image: linear-gradient(#0009, black 38%);
 }
-header:not([hidden]) {
+header {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  padding: 7vh 7vw 0;
+  padding: clamp(30px, 6vh, 90px) 7vw 60px;
+  text-shadow: 0 2px 8px #001011;
+  background: linear-gradient(#00101266, #00101255 65%, transparent);
 }
-h1, h3 { margin: 0; font-weight: 400; letter-spacing: -.065em; }
-h1 { font-size: 5.4vw; line-height: 1; margin-bottom: 12px; }
-h1 span, h2, small { color: #9c301a; }
-small { font: 12px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
-h2 { font: 400 1.18em Kalam, cursive; margin: 0 0 8px; }
+h1, h3 { font-weight: 500; margin: 0; letter-spacing: -.045em; }
+h1 { font-size: 5.7vw; line-height: .94; margin: 0 0 12px -.035em; }
+em { color: #f7dba1; }
+small, h2 {
+  color: #f1d59b;
+  font: 500 12px/1.5 Manrope, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+h2 { margin: 7px 0 12px; }
+small { font-size: 11px; letter-spacing: .24em; }
 button, a {
   display: block;
   width: fit-content;
@@ -32,99 +44,47 @@ button, a {
   border: none;
   padding: 0;
   font: inherit;
+  text-shadow: inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: color .25s, transform .35s;
 }
-:is(button,a):is(:hover,:focus-visible) { color: #922810; text-decoration: underline; text-underline-offset: 4px; }
-footer {
-  position: fixed;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: center;
-  gap: 3vw;
-  padding: 50px 0 20px;
-  background: linear-gradient(transparent, #041f35ed);
-  color: #ffebc6;
-  font: 13px/2 'DM Mono', monospace;
+:is(button,a):is(:hover,:focus-visible) {
+  color: #ffda88;
+  transform: translateX(4px);
 }
-footer :is(a,button):is(:hover,:focus-visible) { color: white; }
 dialog {
-  background: #ffe6bc;
+  background: #072324;
   color: inherit;
   padding: 0;
   width: min(760px, 90vw);
-  border: 1px solid;
+  border: 1px solid #eed5a466;
 }
-dialog::backdrop { background: #001c31aa; }
+dialog::backdrop { background: #001110b8; backdrop-filter: blur(8px); }
 .close { position: absolute; right: 14px; top: 0; font-size: 32px; }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; padding: 44px; }
-h3 { font-size: 36px; }
-p { font-size: 18px; }
+h3 { font-size: 38px; }
+p { font: 16px/1.6 Manrope, sans-serif; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
-figure button { margin: 10px auto 0; font-size: 16px; }
-.flock {
-  position: fixed;
-  z-index: -1;
-  left: 23%;
-  top: 41%;
-  width: 150px;
-  height: 60px;
-  perspective: 380px;
-  animation: glide 24s ease-in-out infinite alternate;
-}
-.flock i { position: absolute; width: 32px; height: 10px; transform-style: preserve-3d; }
-.flock i:nth-child(2) { left: 38px; top: 23px; scale: .74; --delay: -.8s; }
-.flock i:nth-child(3) { left: 70px; top: 8px; scale: .5; --delay: -1.2s; }
-.flock i:nth-child(4) { left: 92px; top: 34px; scale: .85; --delay: -.3s; }
-.flock i:nth-child(5) { left: 126px; top: 17px; scale: .6; --delay: -1.7s; }
-.flock i::before, .flock i::after {
-  content: '';
-  position: absolute;
-  width: 51%;
-  height: 100%;
-  background: currentColor;
-  clip-path: polygon(0 100%, 20% 36%, 58% 8%, 100% 5%, 55% 32%, 12% 100%);
-  left: 49%;
-  transform-origin: left bottom;
-  animation: wing 2.8s ease-in-out var(--delay, 0s) infinite;
-}
-.flock i::before { scale: -1 1; }
-@keyframes wing {
-  0%, 65%, 100% { transform: rotateX(30deg) rotateY(10deg); }
-  82% { transform: rotateX(115deg) rotateY(-25deg); }
-}
-@keyframes glide {
-  from { transform: translate(-8vw, 3vh) scale(.7); }
-  to { transform: translate(22vw, -2vh); }
-}
-.paused .flock, .paused i::before, .paused i::after { animation-play-state: paused; }
+figure button { margin: 10px auto 0; font-size: 18px; }
 @media (max-width: 740px) {
-  header:not([hidden]) { flex-wrap: wrap; padding: 5vh 5vw 0; font-size: clamp(15px, 4vw, 19px); }
-  header > div { width: 100%; margin-bottom: 4vh; }
-  h1 { font-size: 12vw; margin-bottom: 2px; }
-  small, footer { font-size: 11px; }
-  .print { height: 68%; top: auto; mask-image: linear-gradient(transparent, black 26%); }
-  .flock { top: 51%; scale: .72; }
+  header { flex-wrap: wrap; padding: 5vh 5vw 40px; font-size: clamp(16px, 4.7vw, 21px); }
+  header > div { width: 100%; margin-bottom: 3vh; }
+  h1 { font-size: 13vw; margin-bottom: 5px; }
+  small, h2 { font-size: 10px; }
+  h2 { margin-bottom: 6px; }
   .details { grid-template-columns: 1fr; padding: 34px 24px; }
   figure img { max-height: 32vh; }
 }
-@media (min-aspect-ratio: 19/10), (max-height: 650px) {
-  .print { object-fit: fill; }
-  header:not([hidden]) { padding-top: 3vh; background: linear-gradient(#ffe1af99 85%, transparent); }
-  .flock { top: 50%; }
+@media (max-aspect-ratio: 1/1) {
+  .forest img { top: auto; height: 78%; mask-image: linear-gradient(transparent, black 32%); }
 }
-@media (max-height: 530px) {
-  main { min-height: 660px; position: relative; }
-  .print, footer, .flock { position: absolute; }
+@media (min-aspect-ratio: 2/1), (max-height: 600px) {
+  header { padding-top: 20px; font-size: 17px; background: linear-gradient(#001012bb 65%, transparent); }
+  h1 { font-size: min(10vw, 54px); }
+  .forest img { object-position: 54% 38%; }
 }
-
-main:has(header[hidden]) .print {
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  mask-image: none;
+@media (prefers-reduced-motion: reduce) {
+  button, a { transition: none; }
 }
-main:has(header[hidden]) { background: #112f45; }
-main:has(header[hidden]) .flock { display: none; }
-main:has(header[hidden]) footer button:nth-child(2) { display: none; }

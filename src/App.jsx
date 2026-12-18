@@ -1,4 +1,7 @@
-﻿import { useRef, useState } from 'react'
+﻿import Forest from './Forest.jsx'
+import '@fontsource/cormorant-garamond/latin-500.css'
+import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import { useRef, useState } from 'react'
 import { PROJECTS } from './data/projects.js'
 
 const email = 'abhishek.a2534@gmail.com'
@@ -33,9 +36,7 @@ function Project({ project }) {
 }
 
 export default function App() {
-  const [art, setArt] = useState(false)
   const [copy, setCopy] = useState('Copy email')
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   async function copyEmail() {
     try {
@@ -48,14 +49,11 @@ export default function App() {
   }
 
   return (
-    <main className={paused ? 'paused' : ''}>
-      <img className="print" src={base + 'tide.png'} alt="A red sail beneath a curling indigo wave" />
-      <div className="flock" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map(i => <i key={i} />)}
-      </div>
-      <header hidden={art}>
+    <main>
+      <Forest />
+      <header>
         <div>
-          <h1>Abhishek A<span>.</span></h1>
+          <h1>Abhishek <em>A.</em></h1>
           <small>Software developer</small>
         </div>
         <section>
@@ -73,11 +71,6 @@ export default function App() {
           <button aria-live="polite" onClick={copyEmail}>{copy}</button>
         </section>
       </header>
-      <footer>
-        <button onClick={() => setArt(!art)}>{art ? 'Show portfolio' : 'View art'}</button>
-        <button onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
-        <a download href={base + 'tide.png'}>Save print ↓</a>
-      </footer>
     </main>
   )
 }
