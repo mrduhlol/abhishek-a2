@@ -4,17 +4,28 @@ body {
   color: #fff7df;
   font: 500 clamp(19px, 1.5vw, 27px)/1.38 'Cormorant Garamond', Georgia, serif;
 }
-.forest, .forest img, canvas {
+.forest, canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.forest { z-index: -1; }
+.forest { z-index: -1; overflow: hidden; container-type: size; }
+.painting {
+  position: absolute;
+  width: max(100cqw, 100cqh * 1672 / 941);
+  aspect-ratio: 1672 / 941;
+  left: 54%;
+  top: 45%;
+  transform: translate(-54%, -45%);
+}
+.painting img, .reflections { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reflections {
+  mix-blend-mode: overlay;
+  mask-image: radial-gradient(ellipse 33% 16% at 54% 81%, black 40%, transparent 100%);
+}
 .forest img {
-  object-fit: cover;
-  object-position: 54% 45%;
   mask-image: linear-gradient(#0009, black 38%);
 }
 header {
@@ -78,12 +89,13 @@ figure button { margin: 10px auto 0; font-size: 18px; }
   figure img { max-height: 32vh; }
 }
 @media (max-aspect-ratio: 1/1) {
-  .forest img { top: auto; height: 78%; mask-image: linear-gradient(transparent, black 32%); }
+  .forest { top: auto; height: 78%; }
+  .forest img { mask-image: linear-gradient(transparent, black 32%); }
 }
 @media (min-aspect-ratio: 2/1), (max-height: 600px) {
   header { padding-top: 20px; font-size: 17px; background: linear-gradient(#001012bb 65%, transparent); }
   h1 { font-size: min(10vw, 54px); }
-  .forest img { object-position: 54% 38%; }
+  .painting { top: 38%; transform: translate(-54%, -38%); }
 }
 @media (prefers-reduced-motion: reduce) {
   button, a { transition: none; }

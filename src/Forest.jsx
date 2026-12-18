@@ -1,3 +1,4 @@
+import Reflections from './Reflections.jsx'
 import { useEffect, useRef } from 'react'
 
 export default function Forest() {
@@ -69,7 +70,10 @@ export default function Forest() {
 
   return (
     <div className="forest" aria-hidden="true">
-      <img src={import.meta.env.BASE_URL + 'forest.png'} alt="" />
+      <div className="painting">
+        <img src={import.meta.env.BASE_URL + 'forest.png'} alt="" />
+        <Reflections />
+      </div>
       <canvas ref={ref} />
     </div>
   )
