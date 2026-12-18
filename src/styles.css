@@ -88,3 +88,18 @@ figure button { margin: 10px auto 0; font-size: 18px; }
 @media (prefers-reduced-motion: reduce) {
   button, a { transition: none; }
 }
+
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 5px;
+  font: 500 12px Manrope, sans-serif;
+  letter-spacing: .04em;
+}
+.sound svg { color: #f1d59b; }
+@media (max-width: 740px) {
+  header > div { position: relative; }
+  .sound { position: absolute; right: 0; bottom: -9px; }
+}
