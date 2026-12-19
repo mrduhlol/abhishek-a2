@@ -12,7 +12,7 @@ main { display: flex; flex-direction: column; min-height: 100svh; }
   direction: rtl;
   border-top: 2px solid #dda95a;
 }
-.mural img {
+.mural :is(img, canvas) {
   position: absolute;
   inset: 0 0 auto auto;
   height: 100%;
