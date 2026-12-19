@@ -1,40 +1,41 @@
 body {
   margin: 0;
-  background: #031516;
+  background: #073634;
   color: #fff7df;
   font: 500 clamp(19px, 1.5vw, 27px)/1.38 'Cormorant Garamond', Georgia, serif;
 }
-.forest, canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+main { display: flex; flex-direction: column; min-height: 100svh; }
+.mural {
+  flex: 1 0 max(360px, 43vw);
+  position: relative;
+  overflow-x: auto;
+  direction: rtl;
+  border-top: 2px solid #dda95a;
 }
-.forest { z-index: -1; overflow: hidden; container-type: size; }
-.painting {
+.mural img {
   position: absolute;
-  width: max(100cqw, 100cqh * 1672 / 941);
-  aspect-ratio: 1672 / 941;
-  left: 54%;
-  top: 45%;
-  transform: translate(-54%, -45%);
+  inset: 0 0 auto auto;
+  height: 100%;
+  width: max(100%, 165cqh);
+  object-fit: cover;
 }
-.painting img, .reflections { position: absolute; inset: 0; width: 100%; height: 100%; }
-.reflections {
-  mix-blend-mode: overlay;
-  mask-image: radial-gradient(ellipse 33% 16% at 54% 81%, black 40%, transparent 100%);
+.mural { container-type: size; }
+header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 14px;
+  border-block: 1px solid #ce9b51;
+  background: #822e23 url('/silk.svg') repeat-x center;
 }
-.forest img {
-  mask-image: linear-gradient(#0009, black 38%);
-}
+[lang="kn"] { color: #efbd71; font: 17px/2 sans-serif; }
 header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: clamp(30px, 6vh, 90px) 7vw 60px;
-  text-shadow: 0 2px 8px #001011;
-  background: linear-gradient(#00101266, #00101255 65%, transparent);
+  position: relative;
+  padding: clamp(24px, 4vh, 64px) 7vw 48px;
+
 }
 h1, h3 { font-weight: 500; margin: 0; letter-spacing: -.045em; }
 h1 { font-size: 5.7vw; line-height: .94; margin: 0 0 12px -.035em; }
@@ -80,22 +81,13 @@ figure { margin: 0; }
 figure img { display: block; width: 100%; max-height: 55vh; object-fit: contain; }
 figure button { margin: 10px auto 0; font-size: 18px; }
 @media (max-width: 740px) {
-  header { flex-wrap: wrap; padding: 5vh 5vw 40px; font-size: clamp(16px, 4.7vw, 21px); }
-  header > div { width: 100%; margin-bottom: 3vh; }
+  header { flex-wrap: wrap; padding: 22px 5vw 40px; font-size: clamp(16px, 4.7vw, 21px); }
+  header > div { width: 100%; margin-bottom: 22px; }
   h1 { font-size: 13vw; margin-bottom: 5px; }
   small, h2 { font-size: 10px; }
   h2 { margin-bottom: 6px; }
   .details { grid-template-columns: 1fr; padding: 34px 24px; }
   figure img { max-height: 32vh; }
-}
-@media (max-aspect-ratio: 1/1) {
-  .forest { top: auto; height: 78%; }
-  .forest img { mask-image: linear-gradient(transparent, black 32%); }
-}
-@media (min-aspect-ratio: 2/1), (max-height: 600px) {
-  header { padding-top: 20px; font-size: 17px; background: linear-gradient(#001012bb 65%, transparent); }
-  h1 { font-size: min(10vw, 54px); }
-  .painting { top: 38%; transform: translate(-54%, -38%); }
 }
 @media (prefers-reduced-motion: reduce) {
   button, a { transition: none; }

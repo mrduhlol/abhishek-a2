@@ -1,5 +1,4 @@
-﻿import { useForestAudio } from './useForestAudio.js'
-import Forest from './Forest.jsx'
+import { useForestAudio } from './useForestAudio.js'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import { useRef, useState } from 'react'
@@ -52,9 +51,9 @@ export default function App() {
 
   return (
     <main>
-      <Forest />
       <header>
         <div>
+          <span lang="kn">ನಮಸ್ಕಾರ</span>
           <h1>Abhishek <em>A.</em></h1>
           <small>Software developer</small>
           <button className="sound" aria-pressed={enabled} aria-label="Forest sound" onClick={toggle}>
@@ -79,6 +78,10 @@ export default function App() {
           <button aria-live="polite" onClick={copyEmail}>{copy}</button>
         </section>
       </header>
+      <div className="mural" tabIndex={0} role="region" aria-label="Karnataka panorama">
+        <img src={base + 'karnataka.webp'} width="1774" height="887"
+          alt="Hampi stone chariot and a Mysuru Dasara elephant flank a sunset river dotted with coracles." />
+      </div>
     </main>
   )
 }
