@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Part B - Narrow Questions (C Lab)</title>
     <style>
-      :root {
+      :root,
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0f0f10;
+        --paper: #17171a;
+        --ink: #f1f1f3;
+        --muted: #b0b0b8;
+        --border: #2c2c32;
+        --accent: #f1f1f3;
+        --accent-ink: #0f0f10;
+        --accent-hover: #d8d8de;
+        --btn-hover: #242429;
+        --code-bg: #111114;
+      }
+
+      html[data-theme="light"] {
         color-scheme: light;
         --bg: #f4f4f2;
         --paper: #ffffff;
@@ -13,6 +28,9 @@
         --muted: #4a4a4a;
         --border: #d8d8d4;
         --accent: #111111;
+        --accent-ink: #ffffff;
+        --accent-hover: #2b2b2b;
+        --btn-hover: #ecece8;
         --code-bg: #fafaf8;
       }
 
@@ -63,18 +81,24 @@
         cursor: pointer;
       }
 
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
       button:hover {
-        background: #ecece8;
+        background: var(--btn-hover);
       }
 
       button.primary {
         background: var(--accent);
-        color: #ffffff;
+        color: var(--accent-ink);
         border-color: var(--accent);
       }
 
       button.primary:hover {
-        background: #2b2b2b;
+        background: var(--accent-hover);
       }
 
       .sheet {
@@ -165,7 +189,10 @@
   </head>
   <body>
     <header class="toolbar">
-      <h1>Part B &ndash; Narrow Questions (C Lab)</h1>
+      <div class="toolbar-left">
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark mode">Light Mode</button>
+        <h1>Part B &ndash; Narrow Questions (C Lab)</h1>
+      </div>
       <div class="toolbar-actions">
         <button id="copy-all" class="primary" type="button">Copy All Text</button>
       </div>
@@ -453,6 +480,20 @@ int main()
       copyAllBtn.addEventListener("click", () => {
         const text = document.getElementById("content").innerText;
         copyText(text, copyAllBtn, "Copy All Text");
+      });
+
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+      const savedTheme = localStorage.getItem("clab-theme") || "dark";
+      applyTheme(savedTheme);
+      themeToggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("clab-theme", next);
+        applyTheme(next);
       });
     </script>
   </body>
