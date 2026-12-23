@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Part B - Narrow Questions (C Lab)</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f4f2;
+        --paper: #ffffff;
+        --ink: #111111;
+        --muted: #4a4a4a;
+        --border: #d8d8d4;
+        --accent: #111111;
+        --code-bg: #fafaf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+      }
+
+      .toolbar {
+        max-width: 1120px;
+        margin: 0 auto 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .toolbar h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        color: var(--ink);
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #ecece8;
+      }
+
+      button.primary {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+      }
+
+      button.primary:hover {
+        background: #2b2b2b;
+      }
+
+      .sheet {
+        max-width: 1120px;
+        margin: 0 auto;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .card-header h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .question {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .question strong {
+        color: var(--ink);
+      }
+
+      .label {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+      }
+
+      pre {
+        margin: 0;
+        padding: 12px;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 12.5px;
+        line-height: 1.45;
+        white-space: pre;
+        user-select: text;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          border: none;
+          box-shadow: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <h1>Part B &ndash; Narrow Questions (C Lab)</h1>
+      <div class="toolbar-actions">
+        <button id="copy-all" class="primary" type="button">Copy All Text</button>
+      </div>
+    </header>
+
+    <main class="sheet" id="content">
+      <div class="grid">
+        <section class="card" data-program="1">
+          <div class="card-header">
+            <h2>PART B - PROGRAM 1</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <p class="question">
+            <strong>Question:</strong> A college library has a digital bookshelf system where each book is assigned a unique Book ID. The bookshelf is organized in ascending order of Book IDs. Develop a C Program to quickly find whether a book with a specific Book ID is available in the shelf.
+          </p>
+          <div class="label">Program:</div>
+          <pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, key, low, high, mid, found = 0;
+    printf("Enter number of books: ");
+    scanf("%d", &amp;n);
+    int books[n];
+    printf("Enter %d Book IDs in ascending order:\n", n);
+    for(i = 0; i &lt; n; i++)
+        scanf("%d", &amp;books[i]);
+    printf("Enter Book ID to search: ");
+    scanf("%d", &amp;key);
+    low = 0;
+    high = n - 1;
+    while(low &lt;= high)
+    {
+        mid = (low + high) / 2;
+        if(books[mid] == key)
+        {
+            found = 1;
+            break;
+        }
+        else if(books[mid] &lt; key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    if(found)
+        printf("Book is available.\n");
+    else
+        printf("Book is not available.\n");
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="2">
+          <div class="card-header">
+            <h2>PART B - PROGRAM 2</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <p class="question">
+            <strong>Question:</strong> A sports teacher has recorded the scores of students in a 100-meter race. To prepare the result sheet, the teacher wants the scores arranged in descending order (from highest to lowest). Develop a C program to sort the scores.
+          </p>
+          <div class="label">Program:</div>
+          <pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int n, i, j, temp;
+    printf("Enter number of students: ");
+    scanf("%d", &amp;n);
+    int scores[n];
+    printf("Enter the scores:\n");
+    for(i = 0; i &lt; n; i++)
+        scanf("%d", &amp;scores[i]);
+    // Bubble Sort (Descending Order)
+    for(i = 0; i &lt; n-1; i++)
+    {
+        for(j = 0; j &lt; n-i-1; j++)
+        {
+            if(scores[j] &lt; scores[j+1])
+            {
+                temp = scores[j];
+                scores[j] = scores[j+1];
+                scores[j+1] = temp;
+            }
+        }
+    }
+    printf("Scores in descending order:\n");
+    for(i = 0; i &lt; n; i++)
+        printf("%d ", scores[i]);
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="3">
+          <div class="card-header">
+            <h2>PART B - PROGRAM 3</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <p class="question">
+            <strong>Question:</strong> A small warehouse tracks how many units of different products are shipped from multiple branches. Another dataset shows how much revenue each product generates per unit. Develop a C program which combines these datasets to calculate the total revenue generated by each branch.
+          </p>
+          <div class="label">Program:</div>
+          <pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int branches, products, i, j;
+    printf("Enter number of branches: ");
+    scanf("%d", &amp;branches);
+    printf("Enter number of products: ");
+    scanf("%d", &amp;products);
+    int units[branches][products]; // now branches &amp; products are known
+    int revenue[products];
+    printf("\nEnter number of units shipped by each branch for each product:\n");
+    for(i = 0; i &lt; branches; i++)
+    {
+        printf("Branch %d:\n", i+1);
+        for(j = 0; j &lt; products; j++)
+        {
+            printf(" Product %d units: ", j+1);
+            scanf("%d", &amp;units[i][j]);
+        }
+    }
+    // Input revenue per product
+    printf("\nEnter revenue per unit for each product:\n");
+    for(j = 0; j &lt; products; j++)
+    {
+        printf("Product %d revenue: ", j+1);
+        scanf("%d", &amp;revenue[j]);
+    }
+    printf("Total revenue per branch:\n");
+    for (i = 0; i &lt; branches; i++)
+    {
+        int total = 0;
+        for (j = 0; j &lt; products; j++)
+        {
+            total += units[i][j] * revenue[j];
+        }
+        printf("Branch %d: %d\n", i + 1, total);
+    }
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="4">
+          <div class="card-header">
+            <h2>PART B - PROGRAM 4</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <p class="question">
+            <strong>Question:</strong> A basic mobile contact manager stores first and last names separately. For displaying full names in the contact list, you need to join them manually. Additionally, the system must check the length of each full name to ensure it fits the screen. Perform these operations by developing a C program without using built in string functions.
+          </p>
+          <div class="label">Program:</div>
+          <pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    char first[50], last[50], full[100];
+    int i = 0, j = 0, length = 0;
+    printf("Enter first name: ");
+    scanf("%s", first);
+    printf("Enter last name: ");
+    scanf("%s", last);
+    // Copy first name
+    while(first[i] != '\0')
+    {
+        full[length++] = first[i++];
+    }
+    // Add space
+    full[length++] = ' ';
+    // Copy last name
+    while(last[j] != '\0')
+    {
+        full[length++] = last[j++];
+    }
+    // Terminate string
+    full[length] = '\0';
+    // Output
+    printf("Full Name: %s\n", full);
+    printf("Length: %d\n", length);
+    if(length &gt; 20)
+        printf("Name too long for screen.\n");
+    else
+        printf("Name fits the screen.\n");
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="5">
+          <div class="card-header">
+            <h2>PART B - PROGRAM 5</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <p class="question">
+            <strong>Question:</strong> A currency exchange booth allows users to convert between two currencies. Before confirming the exchange, the system simulates a swap of the values to preview the result without actually changing the original data. In other cases, it updates the actual values. Develop a C program that implements both behaviours using Call by Value and Call by reference.
+          </p>
+          <div class="label">Program:</div>
+          <pre><code>#include &lt;stdio.h&gt;
+void swapByValue(int a, int b)
+{
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("Preview Swap (By Value): %d %d\n", a, b);
+}
+void swapByReference(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("Actual Swap (By Reference): %d %d\n", *a, *b);
+}
+int main()
+{
+    int x, y;
+    printf("Enter two currency values: ");
+    scanf("%d %d", &amp;x, &amp;y);
+    swapByValue(x, y);
+    printf("After Call by Value: %d %d\n", x, y);
+    swapByReference(&amp;x, &amp;y);
+    printf("After Call by Reference: %d %d\n", x, y);
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="6">
+          <div class="card-header">
+            <h2>PART B - PROGRAM 6</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <p class="question">
+            <strong>Question:</strong> A local library needs to store and display details of its books, including title, author, and year of publication. Design a structure that can hold these details and develop a C program to display a list of all books entered.
+          </p>
+          <div class="label">Program:</div>
+          <pre><code>#include &lt;stdio.h&gt;
+struct Book
+{
+    char title[50];
+    char author[50];
+    int year;
+};
+int main()
+{
+    int n, i;
+    printf("Enter number of books: ");
+    scanf("%d", &amp;n);
+    struct Book booklist[n];
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("Enter title, author, and year for book %d:\n", i+1);
+        scanf("%s %s %d", booklist[i].title, booklist[i].author, &amp;booklist[i].year);
+    }
+    printf("\nLibrary Book Details:\n");
+    for(i = 0; i &lt; n; i++)
+    {
+        printf("Book %d: %s by %s (%d)\n", i+1, booklist[i].title, booklist[i].author, booklist[i].year);
+    }
+    return 0;
+}</code></pre>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      async function copyText(text, btn, defaultLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+          btn.textContent = "Copied!";
+        }
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1200);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.closest(".card").querySelector("pre").innerText;
+          copyText(code, btn, "Copy Code");
+        });
+      });
+
+      const copyAllBtn = document.getElementById("copy-all");
+      copyAllBtn.addEventListener("click", () => {
+        const text = document.getElementById("content").innerText;
+        copyText(text, copyAllBtn, "Copy All Text");
+      });
+    </script>
+  </body>
+</html>
