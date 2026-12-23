@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C Lab 2 - Programs</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f4f2;
+        --paper: #ffffff;
+        --ink: #111111;
+        --muted: #4a4a4a;
+        --border: #d8d8d4;
+        --accent: #111111;
+        --code-bg: #fafaf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+      }
+
+      .toolbar {
+        max-width: 1120px;
+        margin: 0 auto 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .toolbar h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        color: var(--ink);
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #ecece8;
+      }
+
+      button.primary {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+      }
+
+      button.primary:hover {
+        background: #2b2b2b;
+      }
+
+      .sheet {
+        max-width: 1120px;
+        margin: 0 auto;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .card-header h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      pre {
+        margin: 0;
+        padding: 12px;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 12.5px;
+        line-height: 1.45;
+        white-space: pre;
+        user-select: text;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          border: none;
+          box-shadow: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <h1>C Lab 2 &ndash; Programs</h1>
+      <div class="toolbar-actions">
+        <button id="copy-all" class="primary" type="button">Copy All Text</button>
+      </div>
+    </header>
+
+    <main class="sheet" id="content">
+      <div class="grid">
+        <section class="card" data-program="1">
+          <div class="card-header">
+            <h2>1. Distance between two points</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+void main()
+{
+    float x1, y1, x2, y2, distance;
+    printf("Enter x1 and y1 (coordinates of the first point): ");
+    scanf("%f %f", &amp;x1, &amp;y1);
+    printf("Enter x2 and y2 (coordinates of the second point): ");
+    scanf("%f %f", &amp;x2, &amp;y2);
+    distance = sqrt((x2 - x1)*(x2 - x1) + (y2 - y1)*(y2 - y1));
+    printf("The straight-line distance between the two points is: %.2f\n", distance);
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="2">
+          <div class="card-header">
+            <h2>2. Student grade</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+    int marks;
+    printf("Enter the student's marks (0 to 100): ");
+    scanf("%d", &amp;marks);
+    if (marks &lt; 0 || marks &gt; 100)
+        printf("Invalid marks! Please enter a value between 0 and 100.\n");
+    else if (marks &gt;= 90)
+        printf("Grade: A\n");
+    else if (marks &gt;= 75)
+        printf("Grade: B\n");
+    else if (marks &gt;= 60)
+        printf("Grade: C\n");
+    else if (marks &gt;= 50)
+        printf("Grade: D\n");
+    else
+        printf("Grade: F\n");
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="3">
+          <div class="card-header">
+            <h2>3. KYC verification</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int choice, id;
+    printf("------ KYC Verification System ------\n");
+    printf("1. PAN Number\n");
+    printf("2. AADHAR Number\n");
+    printf("3. APAAR Id\n");
+    printf("4. Driving License\n");
+    printf("5. Passport\n");
+    printf("Enter your choice (1-5): ");
+    scanf("%d", &amp;choice);
+    switch(choice)
+    {
+        case 1: // PAN
+            printf("PAN Verified!\n");
+            break;
+        case 2: // AADHAAR
+            printf("AADHAR Verified!\n");
+            break;
+        case 3: // APAAR
+            printf("APAAR Verified!\n");
+            break;
+        case 4: // Driving License
+            printf("Driving License Verified!\n");
+            break;
+        case 5: // Passport
+            printf("Passport Verified!\n");
+            break;
+        default:
+            printf("Not Verified!\n");
+    }
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="4">
+          <div class="card-header">
+            <h2>4. Quadratic roots</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main()
+{
+    float a, b, c, root1, root2, disc, real, imag;
+    printf("Enter coefficients of quadratic equation (a, b, c): ");
+    scanf("%f %f %f", &amp;a, &amp;b, &amp;c);
+    if (a == 0 &amp;&amp; b == 0)
+    {
+        printf("Invalid Coefficients!\n");
+    }
+    else if (a == 0)
+    {
+        // Linear equation bx + c = 0
+        root1 = -c / b;
+        printf("Linear Equation with root: %.2f\n", root1);
+    }
+    Else
+    {
+        // Quadratic equation
+        disc = b * b - 4 * a * c;
+        printf("Discriminant = %.2f\n", disc);
+        if (disc &gt; 0)
+        {
+            root1 = (-b + sqrt(disc)) / (2 * a);
+            root2 = (-b - sqrt(disc)) / (2 * a);
+            printf("Two distinct real roots: %.2f and %.2f\n", root1, root2);
+        }
+        else if (disc == 0)
+        {
+            root1 = -b / (2 * a);
+            printf("One real root: %.2f\n", root1);
+        }
+        else
+        {
+            real = -b / (2 * a);
+            imag = sqrt(-disc) / (2 * a);
+            printf("Complex roots: %.2f + %.2fi and %.2f - %.2fi\n", real, imag, real, imag);
+        }
+    }
+    return 0;
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="5">
+          <div class="card-header">
+            <h2>5. Sine approximation</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+#define PI 3.14
+void main()
+{
+    float sum, term, x, nume;
+    int deg;
+    i=2, fact=1;
+    printf("Enter angle in degrees: ");
+    scanf("%d", &amp;deg);
+    x=(deg*PI)/180;
+    sum=x;
+    nume=x;
+    do
+    {
+        fact=fact*i*(i+1);
+        nume = -nume * x * x ;
+        term = nume/fact;
+        sum += term;
+        i+=2;
+    } while (fabs(term)&gt;=0.0001);
+    printf("Approximated sin(%d) = %.2f\n", deg, sum);
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="6">
+          <div class="card-header">
+            <h2>6. Keyword search</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#define MAX 100
+void main()
+{
+    char description[MAX];
+    char keyword[100];
+    int len;
+    printf("Enter the course description:\n");
+    scanf("%s", description);
+    len = strlen(description);
+    printf("Enter the keyword to search: ");
+    scanf("%s", keyword);
+    if (strstr(description, keyword))
+        printf("Keyword '%s' found in the %s course description.\n", keyword, description);
+    else
+        printf("Keyword '%s' not found in the %s course description.\n", keyword, description);
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="7">
+          <div class="card-header">
+            <h2>7. Pass/fail and average</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+int isPassed(int m1, int m2, int m3)
+{
+    if (m1 &gt;= 40 &amp;&amp; m2 &gt;= 40 &amp;&amp; m3 &gt;= 40)
+        return 1;
+    else return 0;
+}
+void main()
+{
+    int subject1, subject2, subject3;
+    float average;
+    printf("Enter marks for Subject 1: ");
+    scanf("%d", &amp;subject1);
+    printf("Enter marks for Subject 2: ");
+    scanf("%d", &amp;subject2);
+    printf("Enter marks for Subject 3: ");
+    scanf("%d", &amp;subject3);
+    average = (subject1 + subject2 + subject3) / 3.0;
+    printf("Average Marks: %.2f\n", average);
+    if (isPassed(subject1, subject2, subject3))
+        printf("Result: PASS\n");
+    else
+        printf("Result: FAIL\n");
+}</code></pre>
+        </section>
+
+        <section class="card" data-program="8">
+          <div class="card-header">
+            <h2>8. Swap balances</h2>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+          <pre><code>#include &lt;stdio.h&gt;
+void swap(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+void main()
+{
+    int balance1, balance2;
+    printf("Enter balance for Account 1: ");
+    scanf("%d", &amp;balance1);
+    printf("Enter balance for Account 2: ");
+    scanf("%d", &amp;balance2);
+    printf("\nBefore Swapping:\n");
+    printf("Account 1 Balance: %d\n", balance1);
+    printf("Account 2 Balance: %d\n", balance2);
+    swap(&amp;balance1, &amp;balance2);
+    printf("\nAfter Swapping:\n");
+    printf("Account 1 Balance: %d\n", balance1);
+    printf("Account 2 Balance: %d\n", balance2);
+}</code></pre>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      async function copyText(text, btn, defaultLabel) {
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+          btn.textContent = "Copied!";
+        }
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1200);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.closest(".card").querySelector("pre").innerText;
+          copyText(code, btn, "Copy Code");
+        });
+      });
+
+      const copyAllBtn = document.getElementById("copy-all");
+      copyAllBtn.addEventListener("click", () => {
+        const text = document.getElementById("content").innerText;
+        copyText(text, copyAllBtn, "Copy All Text");
+      });
+    </script>
+  </body>
+</html>
